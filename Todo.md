@@ -1,10 +1,20 @@
 Planned Glk spec updates:
 
-## First update
+## First update (spec 0.7.1)
 
 (These are simple updates which don't require a whole lot of design work.)
 
 * glk.h header should use 32-bit typedefs for glui32 and glsi32. (Include stdint.h.)
+
+* A way to set line-input terminator keys (so the game can react to function keys, etc, during line input)
+
+* A way to set whether line input is automatically echoed to the window (currently it always is, but in certain cases you want to suppress that)
+
+* The always-popular "draw a border between these windows" flag.
+
+* Calls to decompose and renormalize a bufferful of Unicode text. *(done)*
+
+## The stylesheet update
 
 ## Future plans
 
