@@ -1,3 +1,5 @@
+This is a dump of the new and changed paragraphs in the Glk 0.7.1 spec. (See [[Todo]].) Chunks from different chapters of the spec are glommed together here, so you'll see some redundancy.
+
 ## Line input echoing ##
 
 By default, when the player finishes his line of input, the library will display the input text at the end of the buffer text (if it wasn't there already.) It will be followed by a newline, so that the next text you print will start a new line (paragraph) after the input.
