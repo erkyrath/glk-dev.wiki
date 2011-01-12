@@ -13,6 +13,10 @@ The glk_set_echo_line_event() call has no effect in grid windows.
 Normally, after line input is completed or cancelled in a buffer window, the library ensures that the complete input line (or its latest state, after cancelling) is displayed at the end of the buffer, followed by a newline. This call allows you to suppress this behavior. If the val argument is zero, all <em>subsequent</em> line input requests in the given window will leave the buffer unchanged after the input is completed or cancelled; the player's input will not be printed. If val is nonzero, subsequent input requests will have the normal printing behavior.
 <em>Note that this feature is unrelated to the window's echo stream.</em>
 
+    res = glk_gestalt(gestalt_LineInputEcho, 0);
+
+Not all libraries support this feature. This returns 1 if glk_set_echo_line_event() is supported, and 0 if it is not. <em>Remember that if it is not supported, the behavior is always the default, which is line echoing enabled.</em>
+
 If you turn off line input echoing, you can reproduce the standard input behavior by following each line input event (or line input cancellation) by printing the input line, followed by a newline, in the Input style.
 
 The glk_set_echo_line_event() does not affect a pending line input request. It also has no effect in non-buffer windows. <em>In a grid window, the game can overwrite the input area at will, so there is no need for this distinction.</em>
