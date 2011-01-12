@@ -21,6 +21,15 @@ If you turn off line input echoing, you can reproduce the standard input behavio
 
 The glk_set_echo_line_event() does not affect a pending line input request. It also has no effect in non-buffer windows. <em>In a grid window, the game can overwrite the input area at will, so there is no need for this distinction.</em>
 
+## Interwindow borders ##
+
+(In the glk_window_open() call, method argument:)
+
+* winmethod_Border, winmethod_NoBorder: There should or should not be a visible window border between the new window and its sibling. (This is a hint to the library; you might specify NoBorder between two graphics windows that should form a single image.)
+
+The way windows are displayed is, of course, entirely up to the Glk library; it depends on what is natural for the player's machine. The borders between windows may be black lines, 3-D bars, rows of "#" characters; there may even be no borders at all. The library may not support the Border/NoBorder hint, in which case <em>every</em> pair of windows will have a visible border -- or no border -- between them.
+
+There may be decorations within the windows as well. A text buffer window will often have a scroll bar. The library (or player) may prefer wide margins around each text window. And so on.
 
 ## Unicode decompose/normalize ##
 
