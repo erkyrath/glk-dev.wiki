@@ -4,7 +4,7 @@ By default, when the player finishes his line of input, the library will display
 
 However, this default behavior can be changed with the glk_set_echo_line_event() call. If the default echoing is disabled, the library will <em>not</em> display the input text (plus newline) after input is either completed or cancelled. The buffer will end with whatever prompt you displayed before requesting input. If you want the traditional input behavior, it is then your responsibility to print the text and newline, using the Input text style.
 
-When the player finishes his line of input, it will remain visible in the window, and the output cursor will be positioned at the beginning of the <em>next</em> row. Again, if you glk_cancel_line_event(), the same thing happens. The glk_set_echo_line_event() call has no effect in grid windows.
+The glk_set_echo_line_event() call has no effect in grid windows.
 
     void glk_set_echo_line_event(winid_t win, glui32 val);
 
