@@ -11,6 +11,7 @@ The glk_set_echo_line_event() call has no effect in grid windows.
     void glk_set_echo_line_event(winid_t win, glui32 val);
 
 Normally, after line input is completed or cancelled in a buffer window, the library ensures that the complete input line (or its latest state, after cancelling) is displayed at the end of the buffer, followed by a newline. This call allows you to suppress this behavior. If the val argument is zero, all <em>subsequent</em> line input requests in the given window will leave the buffer unchanged after the input is completed or cancelled; the player's input will not be printed. If val is nonzero, subsequent input requests will have the normal printing behavior.
+
 <em>Note that this feature is unrelated to the window's echo stream.</em>
 
     res = glk_gestalt(gestalt_LineInputEcho, 0);
@@ -27,7 +28,7 @@ The glk_set_echo_line_event() does not affect a pending line input request. It a
 
 If a window has a pending request for line input, the player can generally hit the enter key (in that window) to complete line input. The details will depend on the platform's native user interface.
 
-It is possible to request that other keystrokes complete line input as well. (This allows a game to intercept function keys or other special keys during line input.) To do this, call glk_set_terminators_line_event(), and pass an array of count keycodes. These must all be special keycodes (see "Character Input"). Do not include regular printable characters in the array, nor keycode_Return (which represents the default enter key and will always be recognized). To return to the default behavior, pass a NULL or empty array to glk_set_terminators_line_event().
+It is possible to request that other keystrokes complete line input as well. (This allows a game to intercept function keys or other special keys during line input.) To do this, call glk_set_terminators_line_event(), and pass an array of count keycodes. These must all be special keycodes (see "Character Input"). Do not include regular printable characters in the array, nor keycode_Return (which represents the default enter key and will always be recognized). To return to the default behavior, pass a NULL or empty array.
 
 The glk_set_terminators_line_event() affects <em>subsequent</em> line input requests in the given window. It does not affect a pending line input request.
 
