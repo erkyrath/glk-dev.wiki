@@ -72,7 +72,7 @@ Comparing Unicode strings is difficult, because there can be several ways to rep
 
 Therefore, a Glk program that accepts line input should convert its text to a normalized form before parsing it. These functions offer those conversions. The algorithms are defined by the Unicode spec (chapter 3.7) and <a href="http://www.unicode.org/reports/tr15/">Unicode Standard Annex #15</a>.
 
-   glui32 glk_buffer_canon_decompose_uni(glui32 *buf, glui32 len, glui32 numchars);
+    glui32 glk_buffer_canon_decompose_uni(glui32 *buf, glui32 len, glui32 numchars);
 
 This transforms a string into its canonical decomposition ("Normalization Form D"). Effectively, this takes apart multipart characters into their individual parts. For example, it would convert "é" (character 0xE8, an accented "e") into the two-character string containing "e" followed by Unicode character 0x0300 (COMBINING GRAVE ACCENT). If a single character has multiple accent marks, they are also rearranged into a standard order.
 
