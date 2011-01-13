@@ -4,7 +4,7 @@ Planned Glk spec updates:
 
 (These are simple updates which don't require a whole lot of design work. See [[Glk 071 draft spec changes]].)
 
-* glk.h header should use 32-bit typedefs for glui32 and glsi32. (Include stdint.h.)
+* *(DONE)* glk.h header should use 32-bit typedefs for glui32 and glsi32. (Include stdint.h.)
 
 * A way to set line-input terminator keys (so the game can react to function keys, etc, during line input)
 
@@ -12,7 +12,7 @@ Planned Glk spec updates:
 
 * The always-popular "draw a border between these windows" flag.
 
-* *DONE* Calls to decompose and renormalize a bufferful of Unicode text.
+* *(DONE)* Calls to decompose and renormalize a bufferful of Unicode text.
 
 ## The stylesheet update
 
