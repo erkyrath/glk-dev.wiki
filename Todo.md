@@ -8,9 +8,9 @@ Planned Glk spec updates:
 
 * *(specced)* A way to set line-input terminator keys (so the game can react to function keys, etc, during line input)
 
-* *(specced)* A way to set whether line input is automatically echoed to the window, when input is completed or cancelled. (Currently it always is, but in certain cases you want to suppress that.)
+* *(DONE)* A way to set whether line input is automatically echoed to the window, when input is completed or cancelled. (Currently it always is, but in certain cases you want to suppress that.)
 
-* *(specced)* The always-popular "draw a border between these windows" flag.
+* *(DONE)* The always-popular "draw a border between these windows" flag.
 
 * *(DONE)* Calls to decompose and renormalize a bufferful of Unicode text.
 
