@@ -4,7 +4,7 @@ This is a dump of the new and changed paragraphs in the Glk 0.7.1 spec. (See [[T
 
 By default, when the player finishes his line of input, the library will display the input text at the end of the buffer text (if it wasn't there already.) It will be followed by a newline, so that the next text you print will start a new line (paragraph) after the input.
 
-However, this default behavior can be changed with the glk_set_echo_line_event() call. If the default echoing is disabled, the library will <em>not</em> display the input text (plus newline) after input is either completed or cancelled. The buffer will end with whatever prompt you displayed before requesting input. If you want the traditional input behavior, it is then your responsibility to print the text and newline, using the Input text style.
+However, this default behavior can be changed with the glk_set_echo_line_event() call. If the default echoing is disabled, the library will <em>not</em> display the input text (plus newline) after input is either completed or cancelled. The buffer will end with whatever prompt you displayed before requesting input. If you want the traditional input behavior, it is then your responsibility to print the text, using the Input text style, followed by a newline (in the original style).
 
 The glk_set_echo_line_event() call has no effect in grid windows.
 
@@ -18,7 +18,7 @@ Normally, after line input is completed or cancelled in a buffer window, the lib
 
 Not all libraries support this feature. This returns 1 if glk_set_echo_line_event() is supported, and 0 if it is not. <em>Remember that if it is not supported, the behavior is always the default, which is line echoing enabled.</em>
 
-If you turn off line input echoing, you can reproduce the standard input behavior by following each line input event (or line input cancellation) by printing the input line, followed by a newline, in the Input style.
+If you turn off line input echoing, you can reproduce the standard input behavior by following each line input event (or line input cancellation) by printing the input line, in the Input style, followed by a newline in the original style.
 
 The glk_set_echo_line_event() does not affect a pending line input request. It also has no effect in non-buffer windows. <em>In a grid window, the game can overwrite the input area at will, so there is no need for this distinction.</em>
 
@@ -30,7 +30,7 @@ If a window has a pending request for line input, the player can generally hit t
 
 It is possible to request that other keystrokes complete line input as well. (This allows a game to intercept function keys or other special keys during line input.) To do this, call glk_set_terminators_line_event(), and pass an array of count keycodes. These must all be special keycodes (see "Character Input"). Do not include regular printable characters in the array, nor keycode_Return (which represents the default enter key and will always be recognized). To return to the default behavior, pass a NULL or empty array.
 
-The glk_set_terminators_line_event() affects <em>subsequent</em> line input requests in the given window. It does not affect a pending line input request.
+The glk_set_terminators_line_event() affects <em>subsequent</em> line input requests in the given window. It does not affect a pending line input request. <em>This distinction makes life easier for interpreters that set up UI callbacks only at the start of input.</em>
 
 A library may not support this feature; if it does, it may not support all special keys as terminators. (Some keystrokes are reserved for OS or interpreter control.)
 
