@@ -6,7 +6,7 @@ Planned Glk spec updates:
 
 * *(DONE)* glk.h header should use 32-bit typedefs for glui32 and glsi32. (Include stdint.h.)
 
-* *(specced)* A way to set line-input terminator keys (so the game can react to function keys, etc, during line input)
+* *(DONE)* A way to set line-input terminator keys (so the game can react to function keys, etc, during line input)
 
 * *(DONE)* A way to set whether line input is automatically echoed to the window, when input is completed or cancelled. (Currently it always is, but in certain cases you want to suppress that.)
 
