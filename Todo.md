@@ -1,4 +1,4 @@
-Planned Glk spec updates:
+Planned (and current) Glk spec updates:
 
 ## First update (spec 0.7.1)
 
