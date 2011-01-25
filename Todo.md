@@ -16,7 +16,9 @@ Released Jan 22, 2011. (These are simple updates which don't require a whole lot
 
 ## Second update (spec 0.7.2)
 
-* Wall-clock API
+See [[Glk 072 draft spec changes]].
+
+* System-clock API (get the current time, in Unix timestamp form or a broken-out date/time structure)
 
 ## The stylesheet update
 
