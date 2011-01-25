@@ -1,3 +1,5 @@
+This is the planned addition to the Glk 0.7.2 spec. (See [[Todo]].)
+
 ## The System Clock ##
 
 You can get the current time, either as a Unix timestamp (seconds since 1970) or as a broken-out structure of time elements (year, month, day, hour, minute, second).
