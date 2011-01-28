@@ -73,10 +73,12 @@ Convert the broken-out structure (interpreted as local time) to a timestamp divi
 
 ### Testing for Clock Capabilities ###
 
-Before calling Glk clock functions, you should use the following gestalt selector.
+Before calling Glk date and time functions, you should use the following gestalt selector.
 
     res = glk_gestalt(gestalt_DateTime, 0);
 
 This returns 1 if the overall suite of system clock functions, as described in this chapter, is available.
 
 If this selector returns 0, you should not try to call these functions. They may have no effect, or they may cause a run-time error.
+
+<em>Glk timer events are covered by a different selector. See "Timer Events".</em>
