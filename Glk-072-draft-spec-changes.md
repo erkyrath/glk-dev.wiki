@@ -75,7 +75,7 @@ Convert the broken-out structure (interpreted as local time) to a timestamp divi
 
 Before calling Glk clock functions, you should use the following gestalt selector.
 
-    res = glk_gestalt(gestalt_Clock, 0);
+    res = glk_gestalt(gestalt_DateTime, 0);
 
 This returns 1 if the overall suite of system clock functions, as described in this chapter, is available.
 
