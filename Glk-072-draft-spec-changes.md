@@ -27,6 +27,7 @@ If dealing with 64-bit values is awkward, you can also get the current time as a
 ### Time and Date Conversions ###
 
     void glk_time_to_date_utc(glktimeval_t *time, glkdate_t *date);
+    void glk_time_to_date_local(glktimeval_t *time, glkdate_t *date);
 
     typedef struct glkdate_struct {
         glsi32 year;     /* full (four-digit) year */
@@ -39,37 +40,24 @@ If dealing with 64-bit values is awkward, you can also get the current time as a
         glsi32 microsec; /* 0-999999 */
     } glkdate_t;
 
-Convert the given timestamp (as returned by glk_current_time()) to a broken-out structure in universal time (GMT).
+Convert the given timestamp (as returned by glk_current_time()) to a broken-out structure. The "utc" function returns a date and time in universal time (GMT); the "local" function returns local time.
 
 <em>The seconds value may be 60 because of a leap second.</em>
 
-    void glk_time_to_date_local(glktimeval_t *time, glkdate_t *date);
-
-Convert the given timestamp to a broken-out structure in local time.
-
     void glk_simple_time_to_date_utc(glsi32 time, glui32 factor, glkdate_t *date);
-
-Convert the given timestamp (as returned by glk_current_simple_time()) to a broken-out structure in universal time (GMT). The time argument is multiplied by factor to produce a Unix timestamp.
-
     void glk_simple_time_to_date_local(glsi32 time, glui32 factor, glkdate_t *date);
 
-Convert the given timestamp (as returned by glk_current_simple_time()) to a broken-out structure in local time. The time argument is multiplied by factor to produce a Unix timestamp.
+Convert the given timestamp (as returned by glk_current_simple_time()) to a broken-out structure in universal or local time. The time argument is multiplied by factor to produce a Unix timestamp.
 
     void glk_date_to_time_utc(glkdate_t *date, glktimeval_t *time);
-
-Convert the broken-out structure (interpreted as universal time) to a timestamp. The weekday value in glkdate_t is ignored. The other values need not be in their normal ranges; they will be normalized.
-
     void glk_date_to_time_local(glkdate_t *date, glktimeval_t *time);
 
-Convert the broken-out structure (interpreted as local time) to a timestamp. The weekday value in glkdate_t is ignored. The other values need not be in their normal ranges; they will be normalized.
+Convert the broken-out structure (interpreted as universal or local time) to a timestamp. The weekday value in glkdate_t is ignored. The other values need not be in their normal ranges; they will be normalized.
 
     glsi32 glk_date_to_simple_time_utc(glkdate_t *date, glui32 factor);
-
-Convert the broken-out structure (interpreted as universal time) to a timestamp divided by factor. The weekday value in glkdate_t is ignored. The other values need not be in their normal ranges; they will be normalized.
-
     glsi32 glk_date_to_simple_time_local(glkdate_t *date, glui32 factor);
 
-Convert the broken-out structure (interpreted as local time) to a timestamp divided by factor. The weekday value in glkdate_t is ignored. The other values need not be in their normal ranges; they will be normalized.
+Convert the broken-out structure (interpreted as universal or local time) to a timestamp divided by factor. The weekday value in glkdate_t is ignored. The other values need not be in their normal ranges; they will be normalized.
 
 ### Testing for Clock Capabilities ###
 
