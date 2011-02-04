@@ -36,7 +36,7 @@ If dealing with 64-bit values is awkward, you can also get the current time as a
         glsi32 weekday;  /* 0-6, 0 is Sunday */
         glsi32 hour;     /* 0-23 */
         glsi32 minute;   /* 0-59 */
-        glsi32 second;   /* 0-60 */
+        glsi32 second;   /* 0-59, maybe 60 during a leap second */
         glsi32 microsec; /* 0-999999 */
     } glkdate_t;
 
