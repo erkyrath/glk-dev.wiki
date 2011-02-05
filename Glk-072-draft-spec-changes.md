@@ -70,3 +70,5 @@ This returns 1 if the overall suite of system clock functions, as described in t
 If this selector returns 0, you should not try to call these functions. They may have no effect, or they may cause a run-time error.
 
 <em>Glk timer events are covered by a different selector. See "Timer Events".</em>
+
+If you are writing a C program, you can perform a preprocessor test for the existence of GLK_MODULE_DATETIME. If this is defined, so are all the functions and data types described in this section.
