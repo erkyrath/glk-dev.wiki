@@ -65,7 +65,7 @@ The glk_date_to_time_local() function may not be smart about Daylight Saving Tim
 
 Convert the broken-out structure (interpreted as universal or local time) to a timestamp divided by factor. The weekday value in glkdate_t is ignored. The other values need not be in their normal ranges; they will be normalized.
 
-If the time cannot be represented by the platform's time library, this may return -1 for the seconds value (high_sec and low_sec both $FFFFFFFF).
+If the time cannot be represented by the platform's time library, this may return -1.
 
 ### Testing for Clock Capabilities ###
 
