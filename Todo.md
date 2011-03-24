@@ -22,11 +22,20 @@ See [[Glk 072 draft spec changes]].
 
 ## The stylesheet update
 
+This now encompasses several ideas:
+
+* CSS for style control.
+* HTML windows. (Must work both in Quixe and in native apps that use WebKit or other HTML widgets.) (In Quixe, this should also have some connection to the outer document frame.)
+* HTML insets in buffer windows.
+* Javascript messages to and from the HTML windows and doc frame.
+* Enough DOM control that the Javascript can provide Vorple/Undum-style effects on specific parts of the document. (The latest output, a given paragraph, a given inline HTML window...)
+
 ## Future plans
+
+* Provide a glk_tick() macro, and document that calling it will be free (a do-nothing macro) if the library doesn't need to do tick work.
 
 * Multi-interface changes for glk.h. This would require changing every API call to take a context pointer, with #defines for backwards compatibility to existing code. (Both app code and library code require backwards compatibility! Headache.)
 
 * Network API
 
-* HTML windows. (Must work both in Quixe and in native apps that use WebKit or other HTML widgets.) (In Quixe, this should also have some connection to the outer document frame.)
 
