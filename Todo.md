@@ -22,9 +22,12 @@ See [[Glk 072 draft spec changes]].
 
 ## Second update (spec 0.7.3)
 
-See [[Glk 073 draft spec changes]].
+Improvements to the sound-channel API. See [[Glk 073 draft spec changes]].
 
-* Improvements to the sound-channel API
+* You can pause and unpause sound channels
+* You can tell a sound channel to change volume gradually
+* You can start several sounds at exactly the same time
+* A single gestalt selector covers all sound functions now, so you don't have to write complicated feature tests
 
 ## The stylesheet update
 
