@@ -20,6 +20,12 @@ See [[Glk 072 draft spec changes]].
 
 * System-clock API (get the current time, in Unix timestamp form or a broken-out date/time structure)
 
+## Second update (spec 0.7.3)
+
+See [[Glk 073 draft spec changes]].
+
+* Improvements to the sound-channel API
+
 ## The stylesheet update
 
 This now encompasses several ideas:
