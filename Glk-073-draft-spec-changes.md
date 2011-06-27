@@ -1,5 +1,4 @@
 
-
 As with graphics, so with sound. Sounds, however, obviously don't appear in windows. To play a sound in Glk, you must first create a sound channel to hold it. This is an entirely new class of opaque objects; there are create and destroy and iterate and get_rock functions for channels, just as there are for windows and streams and filerefs.
 
 A channel can be playing exactly one sound at a time. If you want to play more than one sound simultaneously, you need more than one sound channel. On the other hand, a single sound can be played on several channels at the same time, or overlapping itself.
@@ -57,11 +56,15 @@ Not all libraries support sound notification. You should test the gestalt_SoundN
 
 Note that you can play a sound on a channel whose volume is zero. This has no audible result, unless you later change the volume; but it produces notifications as usual. You can also play a sound on a paused channel; the sound is paused immediately, and does not progress.
 
-	glui32 glk_schannel_play_multi(schanid_t chan, glui32 *sndarray, glui32 soundcount, glui32 notify);
+	glui32 glk_schannel_play_multi(schanid_t *chanarray, glui32 chancount, glui32 *sndarray, glui32 soundcount, glui32 notify);
 
-This works the same as glk_schannel_play_ext(), except that you can specify more than one sound. The sound resource numbers are given in an array. The notify argument applies to all the sounds; the repeats value for all the sounds is 1.
+This works the same as glk_schannel_play_ext(), except that you can specify more than one sound. The channel references and sound resource numbers are given as two arrays, which must be the same length. The notify argument applies to all the sounds; the repeats value for all the sounds is 1.
 
 All the sounds will begin at exactly the same time.
+
+This returns the number of sounds that began playing correctly. (This will be a number from 0 to soundcount.)
+
+*Note that you have to supply chancount and soundcount as separate arguments, even though they are required to be the same. This is an awkward consequence of the way array arguments are dispatched in Glulx.*
 
 	void glk_schannel_stop(schanid_t chan);
 
