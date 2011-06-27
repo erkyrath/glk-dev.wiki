@@ -1,4 +1,3 @@
-
 As with graphics, so with sound. Sounds, however, obviously don't appear in windows. To play a sound in Glk, you must first create a sound channel to hold it. This is an entirely new class of opaque objects; there are create and destroy and iterate and get_rock functions for channels, just as there are for windows and streams and filerefs.
 
 A channel can be playing exactly one sound at a time. If you want to play more than one sound simultaneously, you need more than one sound channel. On the other hand, a single sound can be played on several channels at the same time, or overlapping itself.
@@ -28,7 +27,7 @@ You can overdrive the volume of a channel by setting a volume greater than 0x100
 
 <em>Mathematically, these volume changes should be taken as linear multiplication of a waveform represented as linear samples. As I understand it, linear PCM encodes the sound pressure, and therefore a volume of 0x8000 should represent a 6 dB drop.</em>
 
-Not all libraries support glk_schannel_create_ext(). You should test the gestalt_SoundChannelExt selector before you rely on it; see <ref label=sound_testing>.
+Not all libraries support glk_schannel_create_ext(). You should test the gestalt_Sound2 selector before you rely on it; see <ref label=sound_testing>.
 
 	void glk_schannel_destroy(schanid_t chan);
 
@@ -52,7 +51,7 @@ The notify value should be nonzero in order to request a sound notification even
 
 If you request sound notification, and the repeat value is greater than one, you will get the event only after the <em>last</em> repetition. If the repeat value is 0 or -1, you will never get a notification event at all. Similarly, if the sound is stopped or interrupted, or if the channel is destroyed while the sound is playing, there will be no notification event.
 
-Not all libraries support sound notification. You should test the gestalt_SoundNotify selector before you rely on it; see <ref label=sound_testing>.
+Not all libraries support sound notification. You should test the gestalt_Sound2 selector before you rely on it; see "Testing for Sound Capabilities".
 
 Note that you can play a sound on a channel whose volume is zero. This has no audible result, unless you later change the volume; but it produces notifications as usual. You can also play a sound on a paused channel; the sound is paused immediately, and does not progress.
 
@@ -97,7 +96,7 @@ You can call these functions between sounds, or while a sound is playing. Howeve
 
 At most one volume change can be occurring on a sound channel at any time. If you call one of these functions while a previous volume change is in progress, the previous change is interrupted. The beginning point of the new volume change should be wherever the previous volume change was interrupted (rather than the previous change's beginning or ending point).
 
-Not all libraries support thse functions. You should test the appropriate gestalt selectors before you rely on them; see <ref label=sound_testing>.
+Not all libraries support thse functions. You should test the appropriate gestalt selectors before you rely on them; see "Testing for Sound Capabilities".
 
 	void glk_sound_load_hint(glui32 snd, glui32 flag);
 
