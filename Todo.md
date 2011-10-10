@@ -16,13 +16,13 @@ Released Jan 22, 2011. (These are simple updates which don't require a whole lot
 
 ## Second update (spec 0.7.2)
 
-See [[Glk 072 draft spec changes]].
+Released Feb 17, 2011. See [[Glk 072 draft spec changes]].
 
 * System-clock API (get the current time, in Unix timestamp form or a broken-out date/time structure)
 
 ## Third update (spec 0.7.3)
 
-Improvements to the sound-channel API. See [[Glk 073 draft spec changes]].
+Released Oct 10, 2011. Improvements to the sound-channel API. See [[Glk 073 draft spec changes]].
 
 * You can pause and unpause sound channels
 * You can tell a sound channel to change volume gradually
