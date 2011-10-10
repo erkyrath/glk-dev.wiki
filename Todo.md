@@ -47,5 +47,4 @@ This now encompasses several ideas:
 
 * Network API
 
-* Improved sound API: fade-ins, fade-outs, ???
 
