@@ -1,0 +1,42 @@
+You can open a stream which reads from (but not writes to) a resource file.
+
+*Typically this is embedded in a Blorb file, as Blorb is the official resource-storage format of Glk. A Blorb file can contain images and sounds, but it can also contain raw data files, which are accessed by the following functions. A data file is identified by number, not by a filename.*
+
+If the running program is not associated with a Blorb file, the library may look for data files as actual files instead. These would be named "DATA1", "DATA2", etc, as described in "Other Resource Arrangements" in the Blorb spec: http://eblong.com/zarf/blorb/
+
+    strid_t glk_stream_open_archive(glui32 filenum, glui32 textmode, glui32 rock);
+    strid_t glk_stream_open_archive_uni(glui32 filenum, glui32 textmode, glui32 rock);
+
+Open the given data resource for reading (only), as a normal or Unicode stream. If the textmode argument is zero, the resource is opened as a binary file; if nonzero, as text. *Note that there is no other notion of file usage -- the resource does not have to be specified as "saved game" or whatever.*
+
+If no resource chunk of the given number exists, the open function returns NULL.
+
+As with file streams, a binary resource stream reads the resource as bytes (for a normal stream) or as four-byte (big-endian) words (for a Unicode stream). A text resource stream reads characters encoded as Latin-1 (for normal) or UTF-8 (for Unicode).
+
+    res = glk_gestalt(gestalt_ResourceStream, 0);
+
+This returns 1 if the glk_stream_open_resource() and glk_stream_open_resource_uni() functions are available. If it returns 0, you should not call them.
+
+----
+
+Earlier versions of the Glk spec specified that the library may have to extend, truncate, or change your name argument in order to produce a legal native filename. This remains true. However, since Glk was originally proposed, the world has largely reached concensus about what a filename looks like. Therefore, it is worth including some recommended library behavior here. Libraries that share this behavior will more easily be able to exchange files, which may be valuable both to authors (distributing data files for games) and for players (moving data between different computers or different applications).
+
+The library should take the given filename argument, and delete any slashes or backslashes. It should also truncate the argument at the first period (delete the first period and any following characters). If the result is the empty string, change it to the string "null".
+
+It should then append an appropriate suffix, depending on the usage: ".glkdata" for fileusage_Data, ".glksave" for fileusage_SavedGame, ".txt" for fileusage_Transcript and fileusage_InputRecord.
+
+The above behavior is <em>not</em> a requirement of the Glk spec. Older implementations can continue doing what they do. Some programs (e.g. web-based interpreters) may not have access to a traditional filesystem at all, and to them these recommendations will be meaningless.
+
+On the other side of the coin, the game file should not press these limitations. Best practice is for the game to pass a filename containing only letters and digits, beginning with a letters, and not mixing upper and lower case. Avoid overly-long filenames.
+
+*The earlier Glk spec gave more stringent recommendations: "No more than 8 characters, consisting entirely of upper-case letters and numbers, starting with a letter". The DOS era is safely contained, if not over, so this has been relaxed. The I7 manual recommends "23 characters or fewer".*
+
+*To address other complications:*
+
+*Some filesystems are case-insensitive. If you create two filerefs with the names "File" and "FILE", they may wind up pointing to the same file, or they may not. Avoid doing this.*
+
+*Some programs will look for all files in the same directory as the program itself (or, for interpreted games, in the same directory as the game file). Others may keep a directory in a location appropriate for the user (e.g., ~/Library on MacOS). It is reasonable to keep saved games in game-specific directories, but data files should go in a common directory, as they may be exchanged between games. Transcripts and input records can go either way.*
+
+*When updating an older library to follow these recommendations, consider backwards compatibility for games already installed. When opening an existing file (that is, not in a write-only mode) it may be worth looking under the older name (suffix) before the newer one.*
+
+*Game-save files are already stored with a variety of file suffixes, since that usage goes back to the oldest IF interpreters, long predating Glk. It is reasonable to treat them in some special way, while hewing closer to these recommendations for data files.*
