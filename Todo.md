@@ -29,6 +29,13 @@ Released Oct 10, 2011. Improvements to the sound-channel API. See [[Glk 073 draf
 * You can start several sounds at exactly the same time
 * A single gestalt selector covers all sound functions now, so you don't have to write complicated feature tests
 
+## Fourth update (spec 0.7.4)
+
+See [[Glk 074 draft spec changes]].
+
+* Recommendation for unifying the way interpreters handle file suffixes. For data files, at least. 
+* A way to embed data files in a Blorb archive, so that the game can read them directly.
+
 ## The stylesheet update
 
 This now encompasses several ideas:
