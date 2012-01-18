@@ -37,7 +37,9 @@ On the other side of the coin, the game file should not press these limitations.
 
 *Some filesystems are case-insensitive. If you create two filerefs with the names "File" and "FILE", they may wind up pointing to the same file, or they may not. Avoid doing this.*
 
-*Some programs will look for all files in the same directory as the program itself (or, for interpreted games, in the same directory as the game file). Others may keep a directory in a location appropriate for the user (e.g., ~/Library on MacOS). It is reasonable to keep saved games in game-specific directories, but data files should go in a common directory, as they may be exchanged between games. Transcripts and input records can go either way.*
+*Some programs will look for all files in the same directory as the program itself (or, for interpreted games, in the same directory as the game file). Others may keep files in a data-specific directory appropriate for the user (e.g., ~/Library on MacOS).*
+
+*If a game interpreter uses a data-specific directory, there is a question of whether to use a common location, or divide it into game-specific subdirectories. (Or to put it another way: should the namespace of named files be per-game or app-wide?) Since data files may be exchanged between games, they should be given an app-wide namespace. In contrast, saved games should be per-game, as they can never be exchanged. Transcripts and input records can go either way.*
 
 *When updating an older library to follow these recommendations, consider backwards compatibility for games already installed. When opening an existing file (that is, not in a write-only mode) it may be worth looking under the older name (suffix) if the newer one does not already exist.*
 
