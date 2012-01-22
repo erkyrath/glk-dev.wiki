@@ -4,8 +4,8 @@ You can open a stream which reads from (but not writes to) a resource file.
 
 If the running program is not associated with a Blorb file, the library may look for data files as actual files instead. These would be named "DATA1", "DATA2", etc, with a suffix distinguishing text and binary files. See "Other Resource Arrangements" in the Blorb spec: http://eblong.com/zarf/blorb/
 
-    strid_t glk_stream_open_archive(glui32 filenum, glui32 rock);
-    strid_t glk_stream_open_archive_uni(glui32 filenum, glui32 rock);
+    strid_t glk_stream_open_resource(glui32 filenum, glui32 rock);
+    strid_t glk_stream_open_resource_uni(glui32 filenum, glui32 rock);
 
 Open the given data resource for reading (only), as a normal or Unicode stream. *Note that there is no notion of file usage -- the resource does not have to be specified as "saved game" or whatever.*
 
