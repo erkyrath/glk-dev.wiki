@@ -1,4 +1,5 @@
-# The short form for people who don't want to read about CSS or HTML or anything, they just want it to work
+# Glk Stylesheets: The Short Form
+## (for people who don't want to read about CSS or HTML or anything, they just want it to work)
 
 For standard styles you just write
 
