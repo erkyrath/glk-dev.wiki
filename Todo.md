@@ -38,13 +38,9 @@ See [[Glk 074 draft spec changes]].
 
 ## The stylesheet update
 
-This now encompasses several ideas:
-
-* CSS for style control.
-* HTML windows. (Must work both in Quixe and in native apps that use WebKit or other HTML widgets.) (In Quixe, this should also have some connection to the outer document frame.)
-* HTML insets in buffer windows.
-* Javascript messages to and from the HTML windows and doc frame.
-* Enough DOM control that the Javascript can provide Vorple/Undum-style effects on specific parts of the document. (The latest output, a given paragraph, a given inline HTML window...)
+* [[Glk Stylesheets: Overview]]
+* [[Glk Stylesheets: All the Details]]
+* [[Glk Stylesheets: The Short Form]] (for people who don't want to read about CSS or HTML or anything, they just want it to work)
 
 ## Future plans
 
