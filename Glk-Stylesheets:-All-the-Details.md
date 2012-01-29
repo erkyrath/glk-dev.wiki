@@ -274,7 +274,7 @@ If a game includes a stylesheet, it is indicating its adherence to the new style
 
 If the game does not include a stylesheet, the interpreter may try to support these calls, but it does not have to. (In particular, combining style hints with a player-supplied CSS stylesheet is probably confusing. I wouldn't try to support that. Go for it if you really want to.)
 
-## blorb resource support
+## Blorb resource support
 
 The rough idea here is that the Blorb file can contain HTML files (to be loaded into HTML frames), and also everything which needs to be loaded into the HTML file (Javascript, images, more CSS, what have you).
 
