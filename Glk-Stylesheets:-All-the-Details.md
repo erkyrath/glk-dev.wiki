@@ -12,13 +12,11 @@ A text grid (status window) has style spans, but no paragraphs. The grid is just
 
 ### The current style
 
-In the classic Glk system, a text stream had exactly one "current style" in play at a time. In the new system, styles can be nested, so there's really a "current style stack": optionally one paragraph style, and then zero or more span styles.
+In the classic Glk system, a text stream had exactly one "current style" in play at a time. In the new system, styles can be nested, so there's really a "current style stack": zero or more styles. (Plain-old-normal text is no longer a distinct style; it's the "zero styles" case.)
 
-(We need to think about both paragraph styles and span styles, because not all CSS properties are meaningful for spans. If you want to block-indent some text, you need to apply that style to paragraph divs, not spans.)
+However, we need to be able to apply styles to entire paragraphs, not just spans of text. This is because not all CSS properties are meaningful for spans. (If you want to block-indent some text, you need to apply that style to a paragraph div, not a span.)
 
-By default, the current paragraph style is the same as the bottommost (least recently changed) span style. Whenever you change that bottommost span style, the current paragraph style changes to match. But there's also a call to change the current paragraph style explicitly.
-
-A paragraph style is set when the paragraph *begins* -- when the first text is printed to it, or (for completely empty paragraphs) when the next paragraph begins. Span styles, of course, are whatever style stack is current when the text is printed.
+QUERY: What is the best way to do this, consistent with I7?
 
 ### What is a style?
 
@@ -37,25 +35,27 @@ The classic constants User1 and User2 are deprecated. They remain in place for b
 	void glk_set_style_name(glui32 num, char *name)
 	void glk_set_style(glui32 num)
 
-Clear all current styles from the stack, and set Num/"Name" as the sole current style (and the current paragraph style). If you set Normal/"", the stack and paragraph style are simply cleared.
+Clear all current styles from the stack, and set Num/"Name" as the sole current style. If you set Normal/"", the stack is simply cleared.
 
 Passing null for the string, or calling the one-argument version, is equivalent to passing "".
 
-Note that `glk_set_style()` is the classic Glk call; it exists even in old interpreters, and old games will call it exclusively. A game that relies on it will effectively be sticking to the old one-style-at-a-time model, and the results should be backwards-compatible on newer interpreters. (At least, I hope I've written this spec to ensure that.)
+Note that `glk_set_style()` is the classic Glk call; it exists even in old interpreters, and old games will call it exclusively. A game that relies on this call will effectively be sticking to the old one-style-at-a-time model, and the results should be backwards-compatible on newer interpreters. (At least, I hope I've written this spec to ensure that.)
 
 	void glk_begin_style_name(glui32 num, char *name)
 	void glk_begin_style(glui32 num)
 
-Add Num/"Name" to the current style stack. If the stack is empty, this also sets the current paragraph style.
+Add Num/"Name" to the current style stack.
 
-	void glk_end_style_name(glui32 num, char *name)
-	void glk_end_style(glui32 num)
+	glui32 glk_end_style_name(glui32 num, char *name)
+	glui32 glk_end_style(glui32 num)
 
-Remove Num/"Name" from the current style stack. If the stack is empty, or if the top style does not match (both values), this generates a runtime error.
+Remove Num/"Name" from the current style stack, and return 1. If the stack is empty, or if the top style does not match (both values), this does nothing and returns 0.
+
+The return value here is intended for debugging. A game in development can track the return value and display a runtime warning ("mismatched end style") if it is zero. A release game can skip the check.
 
 	void glk_end_style_any()
 
-Remove the top style from the current style stack, whatever it is. If the stack is empty, this has no effect.
+Remove the top style from the current style stack, whatever it is. If the stack is empty, this does nothing.
 
 (I am not sure whether games will want their style nesting to be strictly checked or not. The library can ensure correct nesting either way, so I'm willing to offer both options.)
 
@@ -79,10 +79,10 @@ QUERY: Is there such a thing as an empty paragraph? (That is, if you call `glk_p
 This is ultimately up to Graham, but what we've discussed looks like this:
 
 	Quotation is a text style. [ Maps to Normal/"Quotation" ]
-	Gods Talking is a text style. [ Maps to Normal/"GodsTalking" ]
+	Gods talking is a text style. [ Maps to Normal/"GodsTalking" ]
 	Chapter is a text style based on Header. [ Maps to Header/"Chapter" ]
 
-(The "based on" clause would have to be one of the eleven classic names, or perhaps nine if you eliminate User1 and User2. The string part of a style name is limited to alphanumeric characters, I think.)
+(The "based on" clause would have to be one of the eleven classic names, or perhaps nine if you eliminate User1 and User2. The string part of a style name is limited to alphanumeric characters, I think. I7 would convert the symbol to title case and then remove spaces to create the CSS selector string.)
 
 The standard rules would define
 
@@ -97,6 +97,8 @@ You can then write code like
 	say "They say, [quotation]'Look over [italic] there.[/italic]'[/quotation]"
 
 (The exact details are subject to change. It might be `[style quotation]` or `[quotation style]` or something like that. Also, I don't know whether Graham wants to map end-style phrases to the strict `glk_end_style_name()` or the looser `glk_end_style_any()`.)
+
+The I7-generated style phrases would include the debugging checks on the return value of glk_end_style_name(). (It's possible that I7 would keep track of the style stack itself, and detect mismatches without needing this return value. I'm not sure how Graham wants to handle this.) 
 
 If you want to move beyond predefined styles, you can of course invoke the I6 `glk_begin_style_name()` call directly, and pass any string. This is probably only useful in conjunction with Javascript calls: you set an arbitrary style on some text, and then call a Javascript function that locates that span and does something to it.
 
