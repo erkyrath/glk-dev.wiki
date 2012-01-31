@@ -182,6 +182,9 @@ The default stylesheet for any interpreter should include declarations much like
 	.BufferWindow {
 		font-family: serif; /* the terp's default text font */
 	}
+	.BufferPara + .BufferPara {
+		margin-top: 1em; /* blank lines between paragraphs */
+	}
 	.Span_Emphasized { /* used for [italic type] */
 		font-style: italic;
 	}
