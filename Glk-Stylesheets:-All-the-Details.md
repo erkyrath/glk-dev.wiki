@@ -136,7 +136,7 @@ A text buffer window will have this structure:
 
 The div for the text window has three classes: `WindowFrame` (used for all text windows), `BufferWindow` (used for all text buffer windows), and `WindowRock_201` (a rock number supplied when the game opens the window). CSS selectors can therefore target classes of windows or specific ones.
 
-A paragraph div has an `id` attribute of `para_N`, where N is the integer returned by `glk_paragraph_break()`.
+A paragraph div has an `id` attribute of `para_N`, where N is the integer returned by `glk_paragraph_break()`. These numbers are unique across the entire game (not just the window); they begin at 1 and increase monotonically within each window.
 
 A paragraph div always has `BufferPara` in its class. If it also has a paragraph style (other than Normal/""), there will be one or two additional class terms. The default values (Normal and "") do not generate a class term; non-default values do.
 
