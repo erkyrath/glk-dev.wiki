@@ -9,18 +9,18 @@ Pretty much the same as before, except that you can nest styles, so there are op
 
 To define a brand-new style, you'll write something like
 
-	Computer Voice is a text style.
+	Computer voice is a text style.
 
 Or you might do it this way:
 
-	Chapter Title is a text style based on Header.
+	Chapter title is a text style based on Header.
 
 This tells the game that it can fall back to the standard "Header" style, if the interpreter doesn't support all this crazy new CSS stuff.
 
 You can then write code like:
 
-	say "[Chapter Title style]Chapter 1: The Monkeying[/Chapter Title style].";
-	say "The robot says, [Computer Voice style]'Exterminate, dude.'[/Computer Voice style]";
+	say "[Chapter title style]Chapter 1: The Monkeying[/Chapter title style].";
+	say "The robot says, [Computer voice style]'Exterminate, dude.'[/Computer voice style]";
 
 To define how the style looks, you write a CSS stylesheet file -- or, more likely, take a standard CSS file and add a few lines. In this case you might add lines like this:
 
