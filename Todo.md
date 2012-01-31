@@ -31,12 +31,12 @@ Released Oct 10, 2011. Improvements to the sound-channel API. See [[Glk 073 draf
 
 ## Fourth update (spec 0.7.4)
 
-See [[Glk 074 draft spec changes]].
+Released Jan 29, 2012. See [[Glk 074 draft spec changes]].
 
 * Recommendation for unifying the way interpreters handle file suffixes. For data files, at least. 
 * A way to embed data files in a Blorb archive, so that the game can read them directly.
 
-## The stylesheet update
+## The stylesheet update (spec 0.8.0)
 
 * [[Glk Stylesheets: Overview]]
 * [[Glk Stylesheets: All the Details]]
