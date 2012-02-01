@@ -38,6 +38,8 @@ Released Jan 29, 2012. See [[Glk 074 draft spec changes]].
 
 ## The stylesheet update (spec 0.8.0)
 
+A way for a game to customize its presentation: fonts, colors, margins, etc. Also includes features for including HTML display directly in games.
+
 * [[Glk Stylesheets: Overview]]
 * [[Glk Stylesheets: All the Details]]
 * [[Glk Stylesheets: The Short Form]] (for people who don't want to read about CSS or HTML or anything, they just want it to work)
