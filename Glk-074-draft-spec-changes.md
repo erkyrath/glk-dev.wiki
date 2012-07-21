@@ -4,7 +4,7 @@ You can open a stream which reads from (but not writes to) a resource file.
 
 *For a 'FORM' Blorb chunk, the stream should start reading at the beginning of the chunk header -- that is, it should read the 'FORM' and length words before the chunk content. For 'TEXT' and 'BINA' chunks, the stream should skip the header and begin with the chunk content. This distinction is important when embedding AIFF sounds or Quetzal saved games, for example.*
 
-If the running program is not associated with a Blorb file, the library may look for data files as actual files instead. These would be named "DATA1", "DATA2", etc, with a suffix distinguishing text and binary files. See "Other Resource Arrangements" in the Blorb spec: http://eblong.com/zarf/blorb/ . The stream should always begin at the beginning of the file, in this case; there is no BINA/FORM distinction to worry about.
+*If the running program is not associated with a Blorb file, the library may look for data files as actual files instead. These would be named "DATA1", "DATA2", etc, with a suffix distinguishing text and binary files. See "Other Resource Arrangements" in the Blorb spec: http://eblong.com/zarf/blorb/ . The stream should always begin at the beginning of the file, in this case; there is no BINA/FORM distinction to worry about.*
 
     strid_t glk_stream_open_resource(glui32 filenum, glui32 rock);
     strid_t glk_stream_open_resource_uni(glui32 filenum, glui32 rock);
