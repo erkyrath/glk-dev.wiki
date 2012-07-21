@@ -35,6 +35,7 @@ Released Jan 29, 2012. See [[Glk 074 draft spec changes]].
 
 * Recommendation for unifying the way interpreters handle file suffixes. For data files, at least. 
 * A way to embed data files in a Blorb archive, so that the game can read them directly.
+* *Update Jul 20*: I've added one clause to this, to allow reading embedded IFF-style files in Blorb. (AIFF or Quetzal saves, for example.) I know it's uncool to add a feature to a released spec, but this is small and shouldn't cause backwards-compatibility problems.
 
 ## The stylesheet update (spec 0.8.0)
 
