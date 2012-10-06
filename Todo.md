@@ -53,4 +53,5 @@ A way for a game to customize its presentation: fonts, colors, margins, etc. Als
 
 * Network API
 
+* Provide a hook for starting up without having to worry about opening windows or setting output streams. The Glulx VM would access this as a distinct I/O system (the "quick and dirty system" or some such). It would provide a buffer window, but no access to the @glk opcode or any other Glk features. (Intended for use by VM tests that don't care whether they've got a Glk library or FyreVM or what have you; they just want an output stream.)
 
