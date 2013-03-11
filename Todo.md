@@ -37,6 +37,12 @@ Released Jan 29, 2012. See [[Glk 074 draft spec changes]].
 * A way to embed data files in a Blorb archive, so that the game can read them directly.
 * *Update Jul 20*: I've added one clause to this, to allow reading embedded IFF-style files in Blorb. (AIFF or Quetzal saves, for example.) I know it's uncool to add a feature to a released spec, but this is small and shouldn't cause backwards-compatibility problems.
 
+## Fifth update (spec 0.7.5)
+
+See [[Glk 075 draft spec changes]].
+
+* Tighten specification of the way external files are written. (Unicode/text files must now be UTF-8.)
+
 ## The stylesheet update (spec 0.8.0)
 
 A way for a game to customize its presentation: fonts, colors, margins, etc. Also includes features for including HTML display directly in games.
