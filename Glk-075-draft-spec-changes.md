@@ -21,6 +21,8 @@ To summarize:
 
 However, if the fileref was created via a prompt (glk_fileref_create_by_prompt), the player may have selected format options that override these rules.
 
+----
+
 *See also the following notes about filerefs.*
 
 - fileusage_BinaryMode: The file contents will be stored exactly as they are written, and read back in the same way. The resulting file may not be viewable on platform-native text file viewers.
