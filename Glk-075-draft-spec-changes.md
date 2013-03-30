@@ -1,4 +1,4 @@
-* Zero-size windows
+## Zero-size windows
 
 (Added to the chapter on windows:)
 
@@ -6,7 +6,7 @@ A note about zero-size windows: a window may wind up with a height or width of z
 
 *When a window has zero size, it is reasonable for the library to stop passing input events to it. The input request is not cancelled, but the UI may not be able to give keyboard focus or mouse events to a zero-size region of the screen. Therefore, a program which sets a window to zero size should not rely on input from it.*
 
-* Encoding of external files
+## Encoding of external files
 
     strid_t glk_stream_open_file(frefid_t fileref, glui32 fmode, glui32 rock);
 
