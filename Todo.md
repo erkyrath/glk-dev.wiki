@@ -39,9 +39,11 @@ Released Jan 29, 2012. See [[Glk 074 draft spec changes]].
 
 ## Fifth update (spec 0.7.5)
 
-See [[Glk 075 draft spec changes]].
+Assorted clarifications. See [[Glk 075 draft spec changes]].
 
 * Tighten specification of the way external files are written. (Unicode/text files must now be UTF-8.)
+* Discuss the case of zero-size windows.
+* Accept character input in graphics windows.
 
 ## The stylesheet update (spec 0.8.0)
 
