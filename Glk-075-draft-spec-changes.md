@@ -6,6 +6,16 @@ A note about zero-size windows: a window may wind up with a height or width of z
 
 *When a window has zero size, it is reasonable for the library to stop passing input events to it. The input request is not cancelled, but the UI may not be able to give keyboard focus or mouse events to a zero-size region of the screen. Therefore, a program which sets a window to zero size should not rely on input from it.*
 
+## Char input in graphics windows
+
+(Added text:)
+
+Graphics windows do not support text output, nor line input. They may support character input. *Character input for graphics windows was added in Glk spec 0.7.5. Older interpreters may not support this feature.*
+
+    res = glk_gestalt(gestalt_GraphicsCharInput, 0);
+
+This returns 1 if graphics windows can accept character input requests. If it returns zero, do not call glk_request_char_event() or glk_request_char_event_uni() on a graphics window.
+
 ## Encoding of external files
 
     strid_t glk_stream_open_file(frefid_t fileref, glui32 fmode, glui32 rock);
