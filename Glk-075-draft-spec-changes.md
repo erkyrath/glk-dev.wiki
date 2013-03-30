@@ -16,6 +16,8 @@ Graphics windows do not support text output, nor line input. They may support ch
 
 This returns 1 if graphics windows can accept character input requests. If it returns zero, do not call glk_request_char_event() or glk_request_char_event_uni() on a graphics window.
 
+*gestalt_GraphicsCharInput has numeric value 23.*
+
 ## Encoding of external files
 
     strid_t glk_stream_open_file(frefid_t fileref, glui32 fmode, glui32 rock);
