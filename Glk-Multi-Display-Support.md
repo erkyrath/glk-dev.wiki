@@ -44,7 +44,11 @@ An old-style library can import the new `glk.h` header file, and *not* define `G
 
 To fully support multi-display Glk, a library will have to be refactored so that all Glk display state is contained in a `glk_context` struct. (The library must define this struct type.) It will have to rename all its `glk_XXX()` functions to `glkmd_XXX()`, adding a `glk_context *` as the first argument.
 
-(CheapGlk and GlkTerm will remain as old-style, single-display libraries. RemGlk will become a multi-display library, although this is more of a proof of concept than a useful feature. A RemGlk interpreter can be launched with multiple games; input and output for each game will be tagged with a distinct session ID.)
+([CheapGlk][] and [GlkTerm][] will remain as old-style, single-display libraries. [RemGlk][] will become a multi-display library, although this is more of a proof of concept than a useful feature. A RemGlk interpreter can be launched with multiple games; input and output for each game will be tagged with a distinct session ID.)
+
+[CheapGlk]: https://github.com/erkyrath/cheapglk
+[GlkTerm]: https://github.com/erkyrath/glkterm
+[RemGlk]: https://github.com/erkyrath/remglk
 
 ## More to write
 
