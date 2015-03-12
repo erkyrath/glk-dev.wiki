@@ -4,7 +4,9 @@ Interpreter applications typically work around this by launching sub-processes, 
 
 This is a proposal for a Glk interface update which supports multiple displays within a single application, without breaking backwards compatibility.
 
-(This deals only with the C header `glk.h` and C library implementations. The Javascript `GlkOte.js` implementation already supports multiple Glk displays in separate browser windows -- each browser window is a separate Javascript context, so we get that for free. It could be extended to support multiple Glk displays in a *single* browser window, but this is not very important.)
+(This deals only with the C header `glk.h` and C library implementations. The Javascript [GlkOte.js][] implementation already supports multiple Glk displays in separate browser windows -- each browser window is a separate Javascript context, so we get that for free. It could be extended to support multiple Glk displays in a *single* browser window, but this is not very important.)
+
+[GlkOte]: https://github.com/erkyrath/glkote
 
 ## Changes to the `glk.h` header
 
