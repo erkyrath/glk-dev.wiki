@@ -57,7 +57,7 @@ A way for a game to customize its presentation: fonts, colors, margins, etc. Als
 
 * Provide a glk_tick() macro, and document that calling it will be free (a do-nothing macro) if the library doesn't need to do tick work.
 
-* [[Multi-display support]] -- that is, the ability for a single application to run several games in independent Glk display windows. (Both app code and library code require backwards compatibility! Headache.)
+* [[Glk Multi-Display Support]] -- that is, the ability for a single application to run several games in independent Glk display windows. (Both app code and library code require backwards compatibility! Headache.)
 
 * Network API
 
