@@ -34,7 +34,7 @@ A call to the old-style function will invoke the new-style function using this c
 
 (These boilerplate old-style functions will live in a new file `gi_multi.c`, which will be distributed along with `gi_dispa.c` and `gi_blorb.c`.)
 
-The declaration `glk_main()` will be duplicated in the same way, as `glkmd_main(context)`. These functions must be defined by the application.
+The declaration `glk_main()` will be replaced by `glkmd_main(context)`. (Not duplicated, but replaced! If `GLK_LIBRARY_MULTI` is defined, `glk_main()` is not called.) These functions must be defined by the application.
 
 Note that some functions, such as `glk_char_to_lower()`, don't interact with the display state. For consistency, these will also get `glkmd_XXX(context)` implementations, but they can ignore the context argument.
 
@@ -63,13 +63,15 @@ To fully support multi-display Glk, a library will have to be refactored so that
 
 The library startup code is the C `main()` function. In an old-style library this checks command-line arguments, initializes everything, runs `glkunix_startup_code()` (application-specific startup code), and then calls `glk_main()` followed by `glk_exit()`.
 
-A multi-display library is different. The obvious case is a Mac/Windows application which can open multiple game windows. A library built to support this will launch with some kind of file selection UI. The user can select additional game files at any time; each one becomes a new Glk context.
+A multi-display library is different. The obvious case is a Mac/Windows application which can open multiple game windows. A library built to support this will launch with some kind of file selection UI. The user can select additional game files at any time; each one becomes a new Glk context. There will also be some UI to destroy a context (e.g., a window-close button).
 
 This will probably require *two* startup functions. There might be a `glkosx_startup_code()` to set up the UI toolkit and display the file selection UI. Each file selection triggers a `glkosx_startcontext_code()` call, which would open the game file and prepare the game, followed by a `glkmd_main()` call.
 
 On the other hand, not all applications will behave this way. You might build a standalone game application which launches straight into the game. So the `glkosx_startup_code()` call will need a way to signal this. If it signals "wait", the library startup code will wait for files to be chosen (however that works). If the `glkosx_startup_code()` call signals "immediate", the library startup code will proceed directly to `glkosx_startcontext_code()` and then `glkmd_main()`.
 
-(I am not specifying this API. It's up to the library, although of course it's nice if they all follow the same pattern. For backwards compatibility, "immediate" should be the default behavior.)
+Either way, it is the library's job to allocate a `glk_context` and pass it to the startup functions and then to `glkmd_main()`. If there will only be one context, it should be stored as `glk_context_singleton`.
+
+(I am not specifying the startup APIs beyond these requirements. These are up to the library, although of course it's nice if they all follow the same pattern. For backwards compatibility, "immediate" should be the default behavior.)
 
 ## Changes to applications that don't care about this stuff
 
@@ -77,7 +79,7 @@ A multi-display library *always* calls `glkmd_main()` rather than `glk_main()`, 
 
 To compile a Glk application with a new library therefore requires some changes. However, if you want to keep using a single display, the changes will be minimal.
 
-You'll choose the "immediate" path (see above). The application will still need a `glkmd_main()` function, but it can simply add this code:
+You'll choose the "immediate" path (see above). The application will still need a `glkmd_main()` function, but you can simply drop in this code:
 
 	#ifdef GLK_LIBRARY_MULTI
 	void glkmd_main(glk_context *gcontext) {
@@ -89,5 +91,25 @@ The argument in this case will be `glk_context_singleton`, so the existing `glk_
 
 ## Changes to applications to support multiple displays
 
-XXX TODO
+(This section will remain somewhat vague until a multi-display Glulxe has been demonstrated. I know, it's the most important part. Sorry...)
 
+Separate your startup code into application-launch and context-launch, as described above.
+
+Rename your `glk_main()` function to `glkmd_main()`, with a context argument. Change all of your `glk_XXX()` function calls to `glkmd_XXX()`, passing the context argument back in.
+
+You may associate arbitrary extra information with the context:
+
+	void gimulti_context_set_rock(glk_context *gcontext, void *rock);
+	void *gimulti_context_get_rock(glk_context *gcontext);
+
+The structure of your application depends on what you're doing. [RemGlk][] will be a single-threaded library; it will always be waiting for JSON input on stdin. The session ID of the input will indicate which Glk context to fire up and pass the input to. It will keep running until every context has exited.
+
+For a desktop GUI library, it will probably make sense to give each Glk context its own thread. The UI will be handled by the application's main thread, and each `glkmd_main()` will run in its own "VM thread". (See [Threading in Glk Libraries][threading]. This model can easily be extended to multiple threads and contexts.) ("Easily". No, really.)
+
+[threading]: http://eblong.com/zarf/glk/threading-notes.html
+
+As noted in the Threading document, the context will remain around after `glkmd_main()` returns or calls `glkmd_exit()`. It will effectively be "waiting for no input", while allowing the user to scroll and read text. It is the user's job to close the context (the UI window) and thus destroy the `glk_context`.
+
+(Of course, it's also possible that the user will do this while `glkmd_main()` is still running -- that is, in the middle of the game.)
+
+(I have not yet worked out the cleanup sequence, which will have to ensure that both the `glk_context` and the application state are tidied up. Note the three possible exit paths: `glkmd_exit()` call, `glkmd_main()` returning, and user close command. Again, I apologize for the haziness.)
