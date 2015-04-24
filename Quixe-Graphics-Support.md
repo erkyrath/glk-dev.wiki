@@ -6,3 +6,8 @@ If Quixe loads the game from a Blorb file, the image data is also encoded in the
 
 I7's "release along with an interpreter" feature is already Blorb-free, for just those reasons. It loads the game from a static file (wrapped in Javascript so that Quixe can understand it). We would like to extend this to load image data from static files as well.
 
+## Quick overview
+
+I7 generates its playable game using a template file called `i7-manifest.txt`. This contains HTML/JS blocks which go into the generated HTML file. It also describes how to create the wrapped game file (more JS blocks, wrapped around base64-encoded Glulx data).
+
+*Footnote: the generated file is named `game.gblorb.js`, but this is misleading. The contents are Glulx, not Blorb-wrapped Glulx.*
