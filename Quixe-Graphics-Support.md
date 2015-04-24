@@ -81,4 +81,6 @@ The [blorbtool.py](http://eblong.com/zarf/blorb/blorbtool.py) script now provide
 
 	python blorbtool.py GAME.gblorb giload GAME.materials/Release/interpreter interpreter
 
-This will parse out the resources from the blorb file and write them into the `GAME.materials/Release/interpreter` as plain image files. It will also *replace* the `resourcemap.js` in that directory with the correct data.
+This will parse out the resources from the blorb file and write them into the `GAME.materials/Release/interpreter` as plain image files (named `pict-1.jpeg`, `pict-2.png`, etc.). It will also *replace* the `resourcemap.js` in that directory with the correct data.
+
+(It will also create a file named `game.ulx.js`. This is functionally identical to the `GAME.gblorb.js` which I7 generates. `game.ulx.js` can be ignored or deleted.)
