@@ -74,3 +74,5 @@ We make use of the new scheme by updating the text block in `i7-manifest.txt`:
 	</script>
 
 	<script src="interpreter/[ENCODEDSTORYFILE]" type="text/javascript"></script>
+
+The template package includes a `resourcemap.js` file which contains an *empty* `StaticImageInfo` object. In the future, I7 will update this to include the image data. But at present, it must be filled in by hand.
