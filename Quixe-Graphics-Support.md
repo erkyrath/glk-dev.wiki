@@ -76,3 +76,9 @@ We make use of the new scheme by updating the text block in `i7-manifest.txt`:
 	<script src="interpreter/[ENCODEDSTORYFILE]" type="text/javascript"></script>
 
 The template package includes a `resourcemap.js` file which contains an *empty* `StaticImageInfo` object. In the future, I7 will update this to include the image data. But at present, it must be filled in by hand.
+
+The [blorbtool.py](http://eblong.com/zarf/blorb/blorbtool.py) script now provides a semi-convenient way to do this:
+
+	python blorbtool.py GAME.gblorb giload GAME.materials/Release/interpreter interpreter
+
+This will parse out the resources from the blorb file and write them into the `GAME.materials/Release/interpreter` as plain image files. It will also *replace* the `resourcemap.js` in that directory with the correct data.
