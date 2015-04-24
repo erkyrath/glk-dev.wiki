@@ -48,3 +48,5 @@ The map object should have integer keys (Glk image numbers). These should map to
 	}
 
 The `image` number must match the key. (Yes, it's redundant, just do it.) The `alttext` is an optional string describing the image (for non-graphical displays and visually impaired users.) The `width` and `height` are the image size -- these fields are required! And the `url` should be a URL from which the image resource can be loaded. This may be an absolute URL, or relative to `play.html`.
+
+*Footnote: To calculate the image size of a PNG or JPEG file, you can use the standard libpng and libjpeg libraries. Alternatively, see the implementation of `parse_png()` and `parse_jpeg()` in [blorbtool.py](http://eblong.com/zarf/blorb/blorbtool.py). They're quite simple.*
