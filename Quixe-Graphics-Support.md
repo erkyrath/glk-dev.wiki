@@ -41,7 +41,7 @@ The map object should have integer keys (Glk image numbers). These should map to
 
 	{
 	  "image": INT, 
-	  "url": URL,
+	  "url": URLSTRING,
 	  "alttext": STRING,
 	  "width": INT,
 	  "height": INT
