@@ -37,3 +37,14 @@ Quixe 2.1.0 will use fast image loading if there is an `image_info_map` entry in
 
 (It can also be a string containing the name of a globally-readable object. That is, if you define a global `ObjMap`, then `image_info_map` can either be the `ObjMap` itself or the string `"ObjMap"`. The string option can avoid Javascript loading order problems.)
 
+The map object should have integer keys (Glk image numbers). These should map to Javascript objects which look like:
+
+{
+  "image": INT, 
+  "url": URL,
+  "alttext": STRING,
+  "width": INT,
+  "height": INT
+}
+
+The `image` number must match the key. (Yes, it's redundant, just do it.) The `alttext` is an optional string describing the image (for non-graphical displays and visually impaired users.) The `width` and `height` are the image size -- these fields are required! And the `url` should be a URL from which the image resource can be loaded. This may be an absolute URL, or relative to `play.html`.
