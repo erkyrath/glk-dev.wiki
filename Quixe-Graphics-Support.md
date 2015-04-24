@@ -50,3 +50,27 @@ The map object should have integer keys (Glk image numbers). These should map to
 The `image` number must match the key. (Yes, it's redundant, just do it.) The `alttext` is an optional string describing the image (for non-graphical displays and visually impaired users.) The `width` and `height` are the image size -- these fields are required! And the `url` should be a URL from which the image resource can be loaded. This may be an absolute URL, or relative to `play.html`.
 
 *Footnote: To calculate the image size of a PNG or JPEG file, you can use the standard libpng and libjpeg libraries. Alternatively, see the implementation of `parse_png()` and `parse_jpeg()` in [blorbtool.py](http://eblong.com/zarf/blorb/blorbtool.py). They're quite simple.*
+
+### The New I7 Template
+
+We make use of the new scheme by updating the text block in `i7-manifest.txt`:
+
+	<link rel="stylesheet" href="interpreter/glkote.css" type="text/css">
+	<link rel="stylesheet" href="interpreter/dialog.css" type="text/css">
+	<script src="interpreter/jquery-1.11.2.min.js" type="text/javascript"></script>
+	<script src="interpreter/glkote.min.js" type="text/javascript"></script>
+	<script src="interpreter/quixe.min.js" type="text/javascript"></script>
+
+	<script src="interpreter/resourcemap.js" type="text/javascript"></script>
+
+	<script type="text/javascript">
+	game_options = {
+	  image_info_map: 'StaticImageInfo',  // image data is here, not in blorb
+	  use_query_story: false,
+	  set_page_title: false,
+	  inspacing: 0,     // gap between windows
+	  outspacing: 0     // gap between windows and edge of gameport
+	};
+	</script>
+
+	<script src="interpreter/[ENCODEDSTORYFILE]" type="text/javascript"></script>
