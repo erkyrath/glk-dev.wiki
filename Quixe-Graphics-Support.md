@@ -6,7 +6,7 @@ If Quixe loads the game from a Blorb file, the image data is also encoded in the
 
 I7's "release along with an interpreter" feature is already Blorb-free, for just those reasons. It loads the game from a static file (wrapped in Javascript so that Quixe can understand it). We would like to extend this to load image data from static files as well.
 
-## Quick overview
+### Quick overview
 
 I7 generates its playable game using a template file called `i7-manifest.txt`. This contains HTML/JS blocks which go into the generated HTML file. It also describes how to create the wrapped game file (more JS blocks, wrapped around base64-encoded Glulx data).
 
@@ -30,3 +30,10 @@ The block that goes into `play.html` looks like this:
 	</script>
 
 	<script src="interpreter/[ENCODEDSTORYFILE]" type="text/javascript"></script>
+
+### Fast Loading Scheme
+
+Quixe 2.1.0 will use fast image loading if there is an `image_info_map` entry in `game_options`. This entry should be a Javascript object which describes all the available images.
+
+(It can also be a string containing the name of a globally-readable object. That is, if you define a global `ObjMap`, then `image_info_map` can either be the `ObjMap` itself or the string `"ObjMap"`. The string option can avoid Javascript loading order problems.)
+
