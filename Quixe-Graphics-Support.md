@@ -11,3 +11,22 @@ I7's "release along with an interpreter" feature is already Blorb-free, for just
 I7 generates its playable game using a template file called `i7-manifest.txt`. This contains HTML/JS blocks which go into the generated HTML file. It also describes how to create the wrapped game file (more JS blocks, wrapped around base64-encoded Glulx data).
 
 *Footnote: the generated file is named `game.gblorb.js`, but this is misleading. The contents are Glulx, not Blorb-wrapped Glulx.*
+
+The block that goes into `play.html` looks like this:
+
+	<link rel="stylesheet" href="interpreter/glkote.css" type="text/css">
+	<link rel="stylesheet" href="interpreter/dialog.css" type="text/css">
+	<script src="interpreter/jquery-1.11.2.min.js" type="text/javascript"></script>
+	<script src="interpreter/glkote.min.js" type="text/javascript"></script>
+	<script src="interpreter/quixe.min.js" type="text/javascript"></script>
+
+	<script type="text/javascript">
+	game_options = {
+	  use_query_story: false,
+	  set_page_title: false,
+	  inspacing: 0,     // gap between windows
+	  outspacing: 0     // gap between windows and edge of gameport
+	};
+	</script>
+
+	<script src="interpreter/[ENCODEDSTORYFILE]" type="text/javascript"></script>
