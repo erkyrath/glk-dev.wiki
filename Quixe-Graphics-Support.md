@@ -1,4 +1,4 @@
-The 2.1.0 release of Quixe adds support for image display (drawing images in text and graphics windows).
+The 2.1.0 release of [Quixe](http://eblong.com/zarf/glulx/quixe/) adds support for image display (drawing images in text and graphics windows).
 
 This leaves us with a problem. The game code specifies images by number; the image data must be pulled from another source. How does this work?
 
